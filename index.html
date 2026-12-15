@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b8b45">
+<link rel="manifest" href="manifest.json">
+<title>Hay-Day-Farmzentrale</title>
+<style>
+:root{--green:#4b8b45;--bg:#f4f7ef;--card:#fff;--ink:#243323;--muted:#667363}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:23px}header p{margin:6px 0 0;opacity:.92}
+main{max-width:760px;margin:auto;padding:14px;display:grid;gap:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 10px #24332312}
+h2{font-size:18px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#edf5e9;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px;color:var(--green)}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cbd6c5;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+button{border:0;background:var(--green);color:white;padding:12px 15px;border-radius:10px;font:600 15px system-ui;cursor:pointer}
+button.secondary{background:#e8efe4;color:var(--ink)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.progress{height:10px;background:#e5e9e1;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--green);width:0}
+.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0ea}.task:last-child{border:0}.task input{width:20px;height:20px}
+small,.muted{color:var(--muted)}.product{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;padding:7px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 12px 22px}
+</style>
+</head>
+<body>
+<header><h1>🌾 Hay-Day-Farmzentrale</h1><p>Dein kostenloser Farmplaner – direkt auf diesem Gerät.</p></header>
+<main>
+<section class="card">
+<h2>Deine Farm</h2>
+<div class="stats">
+<div class="stat"><small>Level</small><b id="levelView">45</b></div>
+<div class="stat"><small>Münzen</small><b id="coinsView">17.822</b></div>
+<div class="stat"><small>Scheune</small><b id="barnView">325</b></div>
+<div class="stat"><small>Silo</small><b id="siloView">300</b></div>
+</div>
+<label for="level">Level</label><input id="level" type="number" min="1" value="45">
+<label for="coins">Aktuelle Münzen</label><input id="coins" type="number" min="0" value="17822">
+<div class="row">
+<div><label for="barn">Scheunenplätze</label><input id="barn" type="number" min="0" value="325"></div>
+<div><label for="silo">Siloplätze</label><input id="silo" type="number" min="0" value="300"></div>
+</div>
+<label for="fields">Felder</label><input id="fields" type="number" min="0" value="72">
+<button id="saveFarm" style="margin-top:12px;width:100%">Farmdaten speichern</button>
+</section>
+<section class="card">
+<h2>🎯 Münzziel</h2>
+<p class="muted">Orientierungsziel: 115.000 Münzen. Prüfe vor größeren Käufen immer die aktuellen Spielkosten.</p>
+<div class="row"><b id="goalProgress">15 % erreicht</b><b id="remaining" style="text-align:right">97.178 fehlen</b></div>
+<div class="progress"><div class="bar" id="goalBar"></div></div>
+<label for="goal">Eigenes Münzziel</label><input id="goal" type="number" min="1" value="115000">
+<button id="saveGoal" class="secondary" style="margin-top:10px;width:100%">Ziel speichern</button>
+</section>
+<section class="card">
+<h2>🧺 Produktions- und Verkaufsliste</h2>
+<p class="muted">Trage ein, was du herstellen oder verkaufen möchtest. Mengen sind deine eigenen Planwerte.</p>
+<div class="row"><input id="itemName" placeholder="Produkt, z. B. Brot"><input id="itemQty" type="number" min="1" value="5" aria-label="Menge"></div>
+<button id="addItem" style="margin-top:9px">Zur Liste hinzufügen</button>
+<div id="items" style="margin-top:10px"></div>
+</section>
+<section class="card">
+<h2>✅ Tagescheckliste</h2>
+<div id="tasks">
+<div class="task"><input type="checkbox"><span>Felder ernten und passend neu bepflanzen</span></div>
+<div class="task"><input type="checkbox"><span>Tiere füttern und Produkte einsammeln</span></div>
+<div class="task"><input type="checkbox"><span>Molkerei und Zuckerfabrik befüllen</span></div>
+<div class="task"><input type="checkbox"><span>Maschinen mit benötigten Produkten starten</span></div>
+<div class="task"><input type="checkbox"><span>Stadtbesucher mit vorhandenen Waren bedienen</span></div>
+<div class="task"><input type="checkbox"><span>Straßenverkauf auffüllen und Preise prüfen</span></div>
+<div class="task"><input type="checkbox"><span>Scheunen- und Silomaterialien prüfen</span></div>
+<div class="task"><input type="checkbox"><span>Vor dem Ausloggen längere Produktionen starten</span></div>
+</div>
+<button id="resetTasks" class="secondary" style="margin-top:10px;width:100%">Checkliste zurücksetzen</button>
+</section>
+<section class="card">
+<h2>💡 Farm-Tipps</h2>
+<ul>
+<li>Verkaufe Überschüsse im Straßenverkauf; behalte wichtige Zutaten für deine Produktionsketten.</li>
+<li>Vergleiche Auftragsbelohnungen mit dem möglichen Verkaufswert der benötigten Waren.</li>
+<li>Behalte Erweiterungsmaterialien im Blick und verbessere Scheune und Silo schrittweise.</li>
+<li>Plane Produktionen passend zu deinen Spielpausen.</li>
+</ul>
+<small>Der Planer greift nicht auf Hay Day zu und spielt nicht automatisch. Er speichert deine Eingaben nur lokal in diesem Browser.</small>
+</section>
+</main>
+<footer>Hay-Day-Farmzentrale · Kein offizielles Supercell-Produkt</footer>
+<script>
+const $=id=>document.getElementById(id);
+const keys=['level','coins','barn','silo','fields','goal'];
+function load(){keys.forEach(k=>{let v=localStorage.getItem('farm_'+k);if(v!==null)$(k).value=v});render()}
+function render(){
+$('levelView').textContent=$('level').value;
+$('coinsView').textContent=Number($('coins').value||0).toLocaleString('de-DE');
+$('barnView').textContent=$('barn').value;
+$('siloView').textContent=$('silo').value;
+let c=Number($('coins').value||0),g=Math.max(1,Number($('goal').value||115000));
+let p=Math.min(100,c/g*100);
+$('goalProgress').textContent=p.toFixed(1).replace('.',',')+' % erreicht';
+$('remaining').textContent=Math.max(0,g-c).toLocaleString('de-DE')+' fehlen';
+$('goalBar').style.width=p+'%';
+}
+$('saveFarm').onclick=()=>{keys.forEach(k=>localStorage.setItem('farm_'+k,$(k).value));render();alert('Farmdaten gespeichert!')};
+$('saveGoal').onclick=()=>{localStorage.setItem('farm_goal',$('goal').value);render()};
+keys.forEach(k=>$(k).addEventListener('input',render));
+let items=JSON.parse(localStorage.getItem('farm_items')||'[]');
+function drawItems(){ $('items').innerHTML='';items.forEach((it,i)=>{let d=document.createElement('div');d.className='product';let s=document.createElement('span');s.textContent=it.name+' · Menge: '+it.qty;let b=document.createElement('button');b.className='secondary';b.textContent='Entfernen';b.onclick=()=>{items.splice(i,1);saveItems()};d.append(s,b);$('items').append(d)})}
+function saveItems(){localStorage.setItem('farm_items',JSON.stringify(items));drawItems()}
+$('addItem').onclick=()=>{let name=$('itemName').value.trim(),qty=Math.max(1,Number($('itemQty').value||1));if(!name)return;items.push({name,qty});$('itemName').value='';saveItems()};
+$('resetTasks').onclick=()=>document.querySelectorAll('#tasks input').forEach(x=>x.checked=false);
+load();drawItems();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
