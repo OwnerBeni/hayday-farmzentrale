@@ -1,10 +1,10 @@
 {
-  "name": "Hay-Day-Farmzentrale",
+  "name": "Hay-Day-Farmzentrale 2.0",
   "short_name": "Farmzentrale",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f7ef",
-  "theme_color": "#4b8b45",
+  "background_color": "#f3f7ef",
+  "theme_color": "#477f43",
   "icons": [
     {
       "src": "icon-192.png",

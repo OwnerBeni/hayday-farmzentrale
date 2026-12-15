@@ -1,115 +1,26 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4b8b45">
-<link rel="manifest" href="manifest.json">
-<title>Hay-Day-Farmzentrale</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#477f43"><link rel="manifest" href="manifest.json"><title>Hay-Day-Farmzentrale 2.0</title>
 <style>
-:root{--green:#4b8b45;--bg:#f4f7ef;--card:#fff;--ink:#243323;--muted:#667363}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:23px}header p{margin:6px 0 0;opacity:.92}
-main{max-width:760px;margin:auto;padding:14px;display:grid;gap:13px}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 10px #24332312}
-h2{font-size:18px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#edf5e9;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px;color:var(--green)}
-label{display:block;font-size:14px;color:var(--muted);margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cbd6c5;border-radius:10px;font:inherit;background:white;color:var(--ink)}
-button{border:0;background:var(--green);color:white;padding:12px 15px;border-radius:10px;font:600 15px system-ui;cursor:pointer}
-button.secondary{background:#e8efe4;color:var(--ink)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.progress{height:10px;background:#e5e9e1;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--green);width:0}
-.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0ea}.task:last-child{border:0}.task input{width:20px;height:20px}
-small,.muted{color:var(--muted)}.product{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;padding:7px 0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 12px 22px}
-</style>
-</head>
-<body>
-<header><h1>🌾 Hay-Day-Farmzentrale</h1><p>Dein kostenloser Farmplaner – direkt auf diesem Gerät.</p></header>
-<main>
-<section class="card">
-<h2>Deine Farm</h2>
-<div class="stats">
-<div class="stat"><small>Level</small><b id="levelView">45</b></div>
-<div class="stat"><small>Münzen</small><b id="coinsView">17.822</b></div>
-<div class="stat"><small>Scheune</small><b id="barnView">325</b></div>
-<div class="stat"><small>Silo</small><b id="siloView">300</b></div>
-</div>
-<label for="level">Level</label><input id="level" type="number" min="1" value="45">
-<label for="coins">Aktuelle Münzen</label><input id="coins" type="number" min="0" value="17822">
-<div class="row">
-<div><label for="barn">Scheunenplätze</label><input id="barn" type="number" min="0" value="325"></div>
-<div><label for="silo">Siloplätze</label><input id="silo" type="number" min="0" value="300"></div>
-</div>
-<label for="fields">Felder</label><input id="fields" type="number" min="0" value="72">
-<button id="saveFarm" style="margin-top:12px;width:100%">Farmdaten speichern</button>
-</section>
-<section class="card">
-<h2>🎯 Münzziel</h2>
-<p class="muted">Orientierungsziel: 115.000 Münzen. Prüfe vor größeren Käufen immer die aktuellen Spielkosten.</p>
-<div class="row"><b id="goalProgress">15 % erreicht</b><b id="remaining" style="text-align:right">97.178 fehlen</b></div>
-<div class="progress"><div class="bar" id="goalBar"></div></div>
-<label for="goal">Eigenes Münzziel</label><input id="goal" type="number" min="1" value="115000">
-<button id="saveGoal" class="secondary" style="margin-top:10px;width:100%">Ziel speichern</button>
-</section>
-<section class="card">
-<h2>🧺 Produktions- und Verkaufsliste</h2>
-<p class="muted">Trage ein, was du herstellen oder verkaufen möchtest. Mengen sind deine eigenen Planwerte.</p>
-<div class="row"><input id="itemName" placeholder="Produkt, z. B. Brot"><input id="itemQty" type="number" min="1" value="5" aria-label="Menge"></div>
-<button id="addItem" style="margin-top:9px">Zur Liste hinzufügen</button>
-<div id="items" style="margin-top:10px"></div>
-</section>
-<section class="card">
-<h2>✅ Tagescheckliste</h2>
-<div id="tasks">
-<div class="task"><input type="checkbox"><span>Felder ernten und passend neu bepflanzen</span></div>
-<div class="task"><input type="checkbox"><span>Tiere füttern und Produkte einsammeln</span></div>
-<div class="task"><input type="checkbox"><span>Molkerei und Zuckerfabrik befüllen</span></div>
-<div class="task"><input type="checkbox"><span>Maschinen mit benötigten Produkten starten</span></div>
-<div class="task"><input type="checkbox"><span>Stadtbesucher mit vorhandenen Waren bedienen</span></div>
-<div class="task"><input type="checkbox"><span>Straßenverkauf auffüllen und Preise prüfen</span></div>
-<div class="task"><input type="checkbox"><span>Scheunen- und Silomaterialien prüfen</span></div>
-<div class="task"><input type="checkbox"><span>Vor dem Ausloggen längere Produktionen starten</span></div>
-</div>
-<button id="resetTasks" class="secondary" style="margin-top:10px;width:100%">Checkliste zurücksetzen</button>
-</section>
-<section class="card">
-<h2>💡 Farm-Tipps</h2>
-<ul>
-<li>Verkaufe Überschüsse im Straßenverkauf; behalte wichtige Zutaten für deine Produktionsketten.</li>
-<li>Vergleiche Auftragsbelohnungen mit dem möglichen Verkaufswert der benötigten Waren.</li>
-<li>Behalte Erweiterungsmaterialien im Blick und verbessere Scheune und Silo schrittweise.</li>
-<li>Plane Produktionen passend zu deinen Spielpausen.</li>
-</ul>
-<small>Der Planer greift nicht auf Hay Day zu und spielt nicht automatisch. Er speichert deine Eingaben nur lokal in diesem Browser.</small>
-</section>
-</main>
-<footer>Hay-Day-Farmzentrale · Kein offizielles Supercell-Produkt</footer>
+:root{--g:#477f43;--bg:#f3f7ef;--ink:#243323;--muted:#657263}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui}header{background:var(--g);color:white;padding:22px 18px;border-radius:0 0 22px 22px}header h1{margin:0;font-size:23px}header p{margin:5px 0 0}nav{display:flex;gap:6px;overflow:auto;padding:12px}nav button{white-space:nowrap;background:#e4eddf;color:var(--ink);padding:9px}nav button.active{background:var(--g);color:white}main{max-width:850px;margin:auto;padding:12px;display:grid;gap:12px}.card{background:white;border-radius:16px;padding:15px;box-shadow:0 2px 10px #2433230d}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#edf5e9;border-radius:12px;padding:11px}.stat b{display:block;color:var(--g);font-size:21px}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 4px}input{width:100%;border:1px solid #cbd6c5;border-radius:10px;padding:10px;font:inherit}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}button{border:0;background:var(--g);color:white;border-radius:10px;padding:11px 13px;font-weight:600}.alt{background:#e8efe4;color:var(--ink)}.danger{background:#f8e9e6;color:#9c3427}.muted,small{color:var(--muted)}.hint{background:#f1f6ed;padding:10px;border-radius:10px;font-size:13px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e7ede2}.item small{display:block}.item button{padding:7px}.task{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #e7ede2}.task input{width:19px}.bar{height:9px;background:#e6ebe2;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0}footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 12px 24px}
+</style></head><body><header><h1>🌾 Hay-Day-Farmzentrale 2.0</h1><p>Münzen planen · Maschinen organisieren · Fortschritt im Blick</p></header>
+<nav><button class="active" data-go="farm">Farm</button><button data-go="coins">Münzen</button><button data-go="machines">Maschinen</button><button data-go="warehouse">Lager</button><button data-go="level">Level</button><button data-go="day">Tagesplan</button><button data-go="advisor">KI-Berater</button></nav><main>
+<section class="card" id="farm"><h2>🏡 Deine Farm</h2><div class="grid"><div class="stat">Level<b id="vLevel">45</b></div><div class="stat">Münzen<b id="vCoins">17.822</b></div><div class="stat">Scheune<b id="vBarn">325</b></div><div class="stat">Silo<b id="vSilo">300</b></div></div><div class="grid"><div><label>Level</label><input id="level" type="number" value="45"></div><div><label>Münzen</label><input id="coins" type="number" value="17822"></div><div><label>Scheunenplätze</label><input id="barn" type="number" value="325"></div><div><label>Siloplätze</label><input id="silo" type="number" value="300"></div><div><label>Felder</label><input id="fields" type="number" value="72"></div><div><label>Münzziel</label><input id="goal" type="number" value="115000"></div></div><button id="saveFarm" style="width:100%;margin-top:10px">Farmdaten speichern</button></section>
+<section class="card" id="coins"><h2>🪙 Münz-Optimierer & Verkaufsvergleich</h2><p class="hint">Trage deine eigenen Spielwerte ein. Die App erfindet keine Preise oder Zeiten. Verglichen wird Gewinn pro Stück und pro Stunde.</p><div class="row"><div><label>Produkt</label><input id="pName" placeholder="z. B. Kuchen"></div><div><label>Verkaufspreis/Stück</label><input id="pPrice" type="number" placeholder="Münzen"></div></div><div class="row"><div><label>Kosten/Stück (optional)</label><input id="pCost" type="number" value="0"></div><div><label>Herstellungszeit (Min.)</label><input id="pTime" type="number" placeholder="Minuten"></div></div><button id="addProduct" style="width:100%;margin-top:9px">Produkt hinzufügen</button><div id="productList"></div><h3>Beste Verkaufsprodukte</h3><div id="ranking" class="muted">Produkte hinzufügen, um sie zu vergleichen.</div></section>
+<section class="card" id="machines"><h2>🏭 Maschinen-Produktionsplaner</h2><div class="row"><div><label>Maschine</label><input id="mName" placeholder="Bäckerei"></div><div><label>Produkt/Aufgabe</label><input id="mTask" placeholder="Brot"></div></div><div class="row"><div><label>Dauer (Min.)</label><input id="mTime" type="number"></div><div><label>Menge</label><input id="mQty" type="number" value="1"></div></div><button id="addMachine" style="width:100%;margin-top:9px">Produktion einplanen</button><div id="machineList"></div></section>
+<section class="card" id="warehouse"><h2>📦 Lager-Manager</h2><div class="row"><div><label>Artikel</label><input id="wName" placeholder="Weizen"></div><div><label>Bestand</label><input id="wQty" type="number" placeholder="Anzahl"></div></div><button id="addStock" style="width:100%;margin-top:9px">Bestand hinzufügen</button><div id="stockList"></div><p class="hint">Lass Platz für Produktionszutaten und Erweiterungsmaterialien. Diese Liste ist eine manuelle Teilinventur.</p></section>
+<section class="card" id="level"><h2>⭐ Level-Booster</h2><p class="muted">Trage XP-Werte ein, die dir das Spiel anzeigt.</p><div class="row"><div><label>Aktuelle XP</label><input id="xpNow" type="number"></div><div><label>XP bis zum Ziel</label><input id="xpNeed" type="number"></div></div><button id="saveXp" style="width:100%;margin-top:9px">XP-Werte speichern</button><div id="xpResult" class="hint" style="margin-top:10px">Noch keine XP-Werte eingetragen.</div><p class="muted">Vergleiche die im Spiel angezeigten XP-Belohnungen. Für Münzen ist der Straßenverkauf oft eine andere Priorität als XP-Aufträge.</p></section>
+<section class="card" id="day"><h2>🗓️ Tagesplan</h2><div id="tasks"><label class="task"><input type="checkbox" data-task>Felder ernten und neu bepflanzen</label><label class="task"><input type="checkbox" data-task>Tiere füttern und Produkte einsammeln</label><label class="task"><input type="checkbox" data-task>Molkerei und Zuckerfabrik starten</label><label class="task"><input type="checkbox" data-task>Maschinen belegen</label><label class="task"><input type="checkbox" data-task>Stadtbesucher und Bestellungen prüfen</label><label class="task"><input type="checkbox" data-task>Straßenverkauf auffüllen</label><label class="task"><input type="checkbox" data-task>Lager und Erweiterungsmaterial prüfen</label><label class="task"><input type="checkbox" data-task>Vor dem Ausloggen längere Produktionen starten</label></div><div class="bar"><i id="taskBar"></i></div><p id="taskProgress" class="muted">0 von 8 erledigt</p><button class="alt" id="resetTasks" style="width:100%">Tagesplan zurücksetzen</button></section>
+<section class="card" id="advisor"><h2>🤖 KI-Farmberater</h2><p class="hint">Offline-Berater: Empfehlungen aus deinen gespeicherten Angaben. Kein Live-Zugriff auf Hay Day und keine echte Cloud-KI.</p><button id="advise" style="width:100%">Meine Farm analysieren</button><div id="advice" style="margin-top:10px" class="muted">Tippe auf Analysieren.</div></section></main><footer>Hay-Day-Farmzentrale 2.0 · Kostenlos · Kein offizielles Supercell-Produkt · Kein automatisches Spielen</footer>
 <script>
-const $=id=>document.getElementById(id);
-const keys=['level','coins','barn','silo','fields','goal'];
-function load(){keys.forEach(k=>{let v=localStorage.getItem('farm_'+k);if(v!==null)$(k).value=v});render()}
-function render(){
-$('levelView').textContent=$('level').value;
-$('coinsView').textContent=Number($('coins').value||0).toLocaleString('de-DE');
-$('barnView').textContent=$('barn').value;
-$('siloView').textContent=$('silo').value;
-let c=Number($('coins').value||0),g=Math.max(1,Number($('goal').value||115000));
-let p=Math.min(100,c/g*100);
-$('goalProgress').textContent=p.toFixed(1).replace('.',',')+' % erreicht';
-$('remaining').textContent=Math.max(0,g-c).toLocaleString('de-DE')+' fehlen';
-$('goalBar').style.width=p+'%';
-}
-$('saveFarm').onclick=()=>{keys.forEach(k=>localStorage.setItem('farm_'+k,$(k).value));render();alert('Farmdaten gespeichert!')};
-$('saveGoal').onclick=()=>{localStorage.setItem('farm_goal',$('goal').value);render()};
-keys.forEach(k=>$(k).addEventListener('input',render));
-let items=JSON.parse(localStorage.getItem('farm_items')||'[]');
-function drawItems(){ $('items').innerHTML='';items.forEach((it,i)=>{let d=document.createElement('div');d.className='product';let s=document.createElement('span');s.textContent=it.name+' · Menge: '+it.qty;let b=document.createElement('button');b.className='secondary';b.textContent='Entfernen';b.onclick=()=>{items.splice(i,1);saveItems()};d.append(s,b);$('items').append(d)})}
-function saveItems(){localStorage.setItem('farm_items',JSON.stringify(items));drawItems()}
-$('addItem').onclick=()=>{let name=$('itemName').value.trim(),qty=Math.max(1,Number($('itemQty').value||1));if(!name)return;items.push({name,qty});$('itemName').value='';saveItems()};
-$('resetTasks').onclick=()=>document.querySelectorAll('#tasks input').forEach(x=>x.checked=false);
-load();drawItems();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
-</script>
-</body></html>
+const $=id=>document.getElementById(id),R=k=>JSON.parse(localStorage.getItem('hd2_'+k)||'[]'),W=(k,v)=>localStorage.setItem('hd2_'+k,JSON.stringify(v)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let keys=['level','coins','barn','silo','fields','goal'];keys.forEach(k=>{let v=localStorage.getItem('hd2_'+k);if(v!==null)$(k).value=v;$(k).oninput=rf});function rf(){$('vLevel').textContent=$('level').value;$('vCoins').textContent=Number($('coins').value||0).toLocaleString('de-DE');$('vBarn').textContent=$('barn').value;$('vSilo').textContent=$('silo').value}rf();$('saveFarm').onclick=()=>{keys.forEach(k=>localStorage.setItem('hd2_'+k,$(k).value));rf();alert('Farmdaten gespeichert')};
+let prods=R('prods');function dp(){let box=$('productList');box.innerHTML='';prods.forEach((p,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<span><b>'+esc(p.n)+'</b><small>Verkauf '+p.price+' · Gewinn '+p.profit+' je Stück</small></span><button class="danger">Löschen</button>';d.querySelector('button').onclick=()=>{prods.splice(i,1);W('prods',prods);dp()};box.append(d)});let sorted=[...prods].sort((a,b)=>b.rate-a.rate);$('ranking').innerHTML=sorted.length?sorted.map((p,i)=>'<div class="item"><span><b>'+(i+1)+'. '+esc(p.n)+'</b><small>'+p.profit+' Münzen/Stück · '+p.rate.toFixed(1)+' Münzen/Stunde</small></span></div>').join(''):'Produkte hinzufügen, um sie zu vergleichen.'}
+$('addProduct').onclick=()=>{let n=$('pName').value.trim(),price=Number($('pPrice').value),cost=Number($('pCost').value||0),t=Number($('pTime').value);if(!n||$('pPrice').value===''||t<=0||price<0){alert('Produkt, Verkaufspreis und Zeit eingeben.');return}prods.push({n,price,cost,profit:price-cost,rate:(price-cost)/(t/60)});W('prods',prods);$('pName').value='';dp()};dp();
+let machines=R('machines');function dm(){let b=$('machineList');b.innerHTML='';machines.forEach((m,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<span><b>'+esc(m.machine)+' · '+esc(m.task)+'</b><small>'+m.qty+' Stück · '+m.time+' Min.</small></span><button class="danger">Entfernen</button>';d.querySelector('button').onclick=()=>{machines.splice(i,1);W('machines',machines);dm()};b.append(d)})}
+$('addMachine').onclick=()=>{let machine=$('mName').value.trim(),task=$('mTask').value.trim(),time=Number($('mTime').value),qty=Number($('mQty').value);if(!machine||!task||time<=0||qty<=0){alert('Maschine, Aufgabe, Dauer und Menge eingeben.');return}machines.push({machine,task,time,qty});W('machines',machines);dm()};dm();
+let stock=R('stock');function ds(){let b=$('stockList');b.innerHTML='';stock.forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<span><b>'+esc(x.n)+'</b><small>Bestand: '+x.q+'</small></span><button class="danger">Entfernen</button>';d.querySelector('button').onclick=()=>{stock.splice(i,1);W('stock',stock);ds()};b.append(d)})}
+$('addStock').onclick=()=>{let n=$('wName').value.trim(),q=Number($('wQty').value);if(!n||$('wQty').value===''){alert('Artikel und Bestand eingeben.');return}stock.push({n,q});W('stock',stock);$('wName').value='';$('wQty').value='';ds()};ds();
+['xpNow','xpNeed'].forEach(k=>{let v=localStorage.getItem('hd2_'+k);if(v!==null)$(k).value=v});function rx(){let a=Number($('xpNow').value),b=Number($('xpNeed').value);$('xpResult').textContent=$('xpNow').value!==''&&$('xpNeed').value!==''&&b>0?'Fortschritt: '+Math.min(100,a/b*100).toFixed(1)+' % · Noch '+Math.max(0,b-a)+' XP.':'Trage beide XP-Werte ein.'}$('saveXp').onclick=()=>{['xpNow','xpNeed'].forEach(k=>localStorage.setItem('hd2_'+k,$(k).value));rx()};rx();
+let checks=[...document.querySelectorAll('[data-task]')],saved=JSON.parse(localStorage.getItem('hd2_tasks')||'null');checks.forEach((x,i)=>{if(saved&&saved[i])x.checked=true;x.onchange=rt});function rt(){let n=checks.filter(x=>x.checked).length;$('taskProgress').textContent=n+' von '+checks.length+' erledigt';$('taskBar').style.width=n/checks.length*100+'%';localStorage.setItem('hd2_tasks',JSON.stringify(checks.map(x=>x.checked)))}rt();$('resetTasks').onclick=()=>{checks.forEach(x=>x.checked=false);rt()};
+$('advise').onclick=()=>{let c=Number($('coins').value),g=Number($('goal').value),best=[...prods].sort((a,b)=>b.rate-a.rate)[0],msgs=['Münzziel: '+c.toLocaleString('de-DE')+' von '+g.toLocaleString('de-DE')+' Münzen ('+Math.min(100,c/g*100).toFixed(1)+' %).','Scheunenlimit: '+$('barn').value+' Plätze; deine Lagerliste ist eine manuelle Teilinventur.'];if(best)msgs.push('Bestes bisher eingetragenes Produkt nach Gewinn/Stunde: '+best.n+' ('+best.rate.toFixed(1)+' Münzen/Stunde). Prüfe Zutaten und Nachfrage.');else msgs.push('Trage mehrere Produkte mit Preis und Herstellungszeit ein, um Verkaufsoptionen zu vergleichen.');msgs.push('Für Münzen Straßenverkauf und Gewinn vergleichen; für Level XP-Belohnungen im Spiel prüfen.');if(machines.length)msgs.push(machines.length+' Produktionsaufgaben sind eingeplant.');$('advice').innerHTML=msgs.map(x=>'<div class="item">'+esc(x)+'</div>').join('')};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.go).scrollIntoView({behavior:'smooth'})});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script></body></html>
